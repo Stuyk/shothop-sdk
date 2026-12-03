@@ -52,6 +52,17 @@ Still stuck? The game writes everything to a log. `mod path` prints where it is.
 5. Hearing the original some of the time? There are more variations (`_b`, `_c` ...). Replace them all.
 6. Changed the wrong copy, or too many? A plain name hits every file with that name. Mirror the game's folder path to hit just one ([how](assets.md#one-file-or-every-file-with-that-name)).
 
+## My replacement model doesn't show up
+
+1. Restart the game. `replace/` only loads at startup.
+2. Run `mod check replace` (or `mod check <your mod>`). It says if the name matches nothing or the file won't load.
+3. `.glb` or `.gltf` only. Export from Blender as **glTF 2.0**.
+4. Not sure of the name? `mod models <part of the name>`. Some models have short names, like `robot_melee` ([list](models.md#model-names)).
+5. Way too big, too small, sunk into the floor or facing backwards? Fix it with `scale`, `offset` or `rotation_deg` in a sidecar `.json` ([how](models.md#the-sidecar-file)).
+6. Model stands still or T-poses? Your bone names don't match the original's. Rename them, or map them with `bone_map`.
+7. Wrong animation playing? Name your clips like the game's, or map them with `animation_map`.
+8. Custom enemy skin only shows in some campaign zones? Replace the base texture (`robot_BaseColor.png`), not a zone one (`robot_BaseColor_bravo.png`).
+
 ## My tuning does nothing
 
 1. Restart the game. Tuning only loads at startup.
@@ -62,7 +73,7 @@ Still stuck? The game writes everything to a log. `mod path` prints where it is.
 
 That's tuning. Any `data/game_const.json` or `data/nodes.json` in an enabled mod turns off leaderboards, ghosts and achievements. The main menu names the mod at the top, and so does `mod list`. Run `mod disable <id>` for clean runs.
 
-Sound and texture replacements never do this.
+Sound, texture and model replacements never do this.
 
 Custom levels never post Steam leaderboard scores. Only the campaign does.
 

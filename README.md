@@ -2,13 +2,14 @@
 
 Everything you need to make maps and mods for **Shothop**.
 
-A Shothop mod is a folder. Maps, sounds, music, textures and a bit of JSON. No code, no engine, no build step. You drop the folder in, start the game, and play it.
+A Shothop mod is a folder. Maps, sounds, music, textures, models and a bit of JSON. No code, no engine, no build step. You drop the folder in, start the game, and play it.
 
 ## Pick your path
 
 1. **I want to make a level.** Set up TrenchBroom below, then read [Maps](docs/maps.md).
 2. **I want a full mod.** Same setup, then do [Your first mod in 10 minutes](docs/quick_start.md), or copy one from [`examples/`](examples).
 3. **I want to tweak numbers.** Read [Tuning](docs/tuning.md). You don't even need TrenchBroom.
+4. **I want to reskin or replace a robot, weapon or prop.** Read [Models and skins](docs/models.md). No TrenchBroom either.
 
 ## What's in here
 
@@ -55,7 +56,8 @@ shothop --headless -- mod zip neon_pack
 | [Mods](docs/mods.md) | You want the full mod folder and `mod.json` reference |
 | [Mod tools](docs/cli.md) | You want every terminal command |
 | [Maps](docs/maps.md) | You're building levels: metadata, screenshots, linking levels together |
-| [Sounds, music and textures](docs/assets.md) | You're adding your own files |
+| [Sounds, music, textures and models](docs/assets.md) | You're adding your own files, or replacing the game's |
+| [Models and skins](docs/models.md) | You want to repaint or replace a 3D model |
 | [Tuning](docs/tuning.md) | You want to change health, damage and other numbers |
 | [Troubleshooting](docs/troubleshooting.md) | Something doesn't show up or doesn't work |
 | [Entity reference](docs/fgd_guide.md) | You need what an entity does and its properties |

@@ -189,4 +189,4 @@ Play your level a few times, then set platinum just under your best run.
 
 - What each entity does and its properties: [Entity reference](fgd_guide.md).
 - Real entity names for your version of the game: `mod entities`.
-- Your own textures and sounds: [Sounds, music and textures](assets.md).
+- Your own textures and sounds: [Sounds, music, textures and models](assets.md).

@@ -100,6 +100,9 @@ the word before the first underscore, so each category gets its own folder. Cate
 
 `func_group`, `worldspawn`, `func_geo`, `func_detail`, `func_detail_illusionary` and
 `func_illusionary` are TrenchBroom / FuncGodot built-ins and keep their names.
+`func_detail_no_shadow` is `func_detail` that casts no shadows. `attached_brush` is plain solid
+geometry that follows another entity (an elevator, a train, a mover) once the map loads: set its
+`attach_to_uid` to that entity's `uid`. Unattached it behaves like `func_detail`.
 
 
 
@@ -235,6 +238,10 @@ off is hidden, so it costs no shadow pass.
 3. Set `speed` (units/sec) and `pause_at_top` (ms) to taste. The elevator moves to the marker when the
    player steps on, and returns when they leave — unless `is_remote_triggered` is enabled, in which case
    it only moves when something else (a switch, area_trigger) fires its `uid`.
+4. Set `is_toggleable` to `1` for an elevator that ignores the player entirely: each time its `uid` is
+   invoked it moves to the other end and stays there.
+5. Walls or rails that ride along? Make them `attached_brush` with `attach_to_uid` set to the
+   elevator's `uid`.
 
 ### 2.6 Enemy type numbers
 
@@ -331,7 +338,7 @@ Build a brush, convert to class. Covers water/fluid hazards (`water_transparent`
 `trap_train` — a point entity backed by a moving model rather than a static prop; give it a `uid_to_move_to`
 pointing at a `marker_path` or `marker_target` sequence to define its route.
 
-## 4. Full entity reference (163 classes)
+## 4. Full entity reference
 
 Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tres` under
 `trenchbroom/fgd/` (or check TrenchBroom's Entity Inspector) for every property and default.
@@ -347,6 +354,8 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 | `area_hurtbox` | brush | Generic damage/effect volume for hazards and traps. |
 | `area_jump_pad` | brush | Launches entities that touch it (`jump_force`). |
 | `area_killbox` | brush | Lethal trigger volume that instantly kills the player and removes all their speed and momentum upon contact. |
+| `area_no_jump` | brush | Disables player jumping (normal, coyote, buffered, and wall jumps) while inside the volume. |
+| `area_no_sprint` | brush | Forces the player to walk (no sprinting) while inside the volume. Walking starts once the player is on the ground and not sliding. |
 | `area_remove_ammo` | brush | Strips ammo on entry (pairs with `logic_remove_ammo` logic). |
 | `area_remove_weapons` | brush | Removes both weapons and all ammo when the player enters, then deletes itself. |
 | `area_secret_unlock` | brush | Unlocks a secret by `secret_int` id on entry. |
@@ -438,6 +447,7 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 |---|---|---|
 | `info_cinecam` | point | Cinematic camera viewpoint used during round complete when End Map Replay is disabled. Cycles through placed cinecams to showcase scenic areas of the map. |
 | `info_environment` | point | Sets environment/skybox/sun preset (`environment` index 1/5/6/7/8/9) plus sun color/direction/energy, with optional `random_earthquakes` toggle (20s–45s interval). |
+| `info_light_cone` | point | Fake volumetric light shaft: an unshaded additive cone with soft edges that fades out near the camera. No real light; pair it with a `light_*`. |
 | `info_map_data` | point | Per-level config: hub flag, disabled weapons, default flashlight, disabled music, kill depth, start VO. One per map. |
 | `info_player_spawn` | point | Player spawn/respawn point. One (or more) required per map. |
 
@@ -449,7 +459,7 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 | `interact_keycard_switch` | point | Requires matching `keycard` type to fire `uid_to_invoke`. |
 | `interact_panel_destructive` | point | Destroy this panel to fire `uid_to_invoke`. |
 | `interact_panel_electrical` | point | Must be shot with the revolver's electric special-fire to fire `uid_to_invoke`. |
-| `interact_panel_fuse` | point | Fuse-collectible panel that activates portals; give it a `uid_to_invoke`. |
+| `interact_panel_fuse` | point | Fuse-collectible panel that activates portals; give it a `uid_to_invoke`. Optional `save_flag`: if that save boolean is true the fuse shows as already inserted (display only, no invoke). |
 | `interact_switch` | point | Wall switch; fires `uid_to_invoke` (optional `oneshot`). |
 | `interact_trigger` | point | generic press-E interactable with no model or state of its own; fires target(s) by name |
 
@@ -601,6 +611,7 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 | `world_footstep_surface` | brush | Marks a surface as queryable for footstep sound selection. |
 | `world_ice` | brush | Static solid that reduces player traction (slippery). |
 | `world_player_clip` | brush | Invisible barrier that blocks the player from entering an area, but allows projectiles and enemies to pass through. |
+| `world_power_wire` | brush | Powered wire. Keeps the brush texture; when powered, the strands sparkle white-hot over a dim `color` glow. Sparks follow the texture, so it works in any direction (align the texture with the wire). On if `powered`, or save boolean `save_flag` is true, or its `uid` is invoked (any one). With `powered` set, each uid invoke toggles it off/on; otherwise it stays on. Also `glow`. |
 | `world_refraction_glass` | brush | Standard refraction glass brush. Frosted, ribbed glass that blurs what is behind it. The look is fixed so all glass in the game matches. |
 | `world_window` | brush | Marks a brush as an indestructible window. |
 

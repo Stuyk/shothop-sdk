@@ -1,0 +1,8 @@
+{
+  "id": "example_model_swap",
+  "name": "Example Model Swap",
+  "version": "1.0.0",
+  "author": "Shothop SDK",
+  "description": "Gold melee robots: replaces the melee robot's model with a loose .glb.",
+  "enabled": true
+}

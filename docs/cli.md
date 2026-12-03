@@ -46,7 +46,10 @@ Each command takes a few seconds, since it's the whole game starting up.
 | `mod classes [filter]` | Lists class names for `data/nodes.json` |
 | `mod props <Class>` | Lists one class's properties and defaults |
 | `mod textures [filter]` | Lists built-in textures with their folder, marks ones being replaced |
+| `mod export-texture <name> [out.png]` | Saves a built-in texture as a `.png` so you can repaint it |
 | `mod sounds [filter]` | Lists built-in sounds with their folder, marks ones a mod replaced |
+| `mod models [filter]` | Lists built-in 3D models and their short names, marks ones being replaced |
+| `mod export-model <name> [out.glb]` | Saves a built-in model as a `.glb` (skeleton and animations included) to start from in Blender |
 | `mod entities [filter]` | Lists entity names your maps can use |
 
 `[filter]` is optional. It keeps lines containing that text, upper or lower case.
@@ -102,8 +105,9 @@ What it checks:
 6. Each map has an `info_player_spawn`.
 7. Every level listed in a sector has a map.
 8. Music files can be read.
-9. Every file in `replace/` matches a built-in sound or texture, the replacement took, and texture sizes match.
-10. Tuning keys and values are real and the right type.
+9. Every file in `replace/` matches a built-in sound, texture or model, the replacement took, and texture sizes match.
+10. Every `.glb`/`.gltf` in `replace/` loads, and its sidecar `.json` (if any) is valid.
+11. Tuning keys and values are real and the right type.
 
 Leave out the id to check every mod at once. It exits with code 1 when it finds errors, so you can use it in scripts.
 
@@ -128,6 +132,7 @@ You don't have the game's source, so these tell you the real names:
 ```
 shothop --headless -- mod textures metal
 shothop --headless -- mod sounds door
+shothop --headless -- mod models robot
 shothop --headless -- mod entities enemy
 shothop --headless -- mod keys SHIELD
 shothop --headless -- mod classes Pad
@@ -140,8 +145,26 @@ shothop --headless -- mod props JumpPad
 CONTROLLED_SHOOTER_HEALTH                     10.0   (mods set 20.0)
 ```
 
+## Exporting textures and models
+
+Want to repaint or remodel something? Export the original and start from that:
+
+```
+shothop --headless -- mod export-texture robot_BaseColor
+shothop --headless -- mod export-model robot_melee
+```
+
+| Command | Saves to (next to `mods/`) |
+|---|---|
+| `mod export-texture <name>` | `exported_textures/<name>.png` |
+| `mod export-model <name>` | `exported_models/<name>.glb` |
+
+Add a path as the second argument to save it somewhere else. If a name matches more than one file, the command lists them: pass the folder path instead, like `mod export-texture assets/models/pickups/revolver_ammo/base_brass`.
+
+Paint or edit it, then drop it in `replace/` with the same name. The whole walkthrough is in [Models and skins](models.md).
+
 ## Other things you can do
 
 - `mod disable neon_pack` before you test something without it. `mod enable neon_pack` brings it back.
-- `mod list` after installing someone's mod, to make sure it loaded. The bottom line says if any tuning is turning leaderboards off.
+- `mod list` after installing someone's mod, to make sure it loaded. The bottom lines count replaced sounds, textures and models, and say if any tuning is turning leaderboards off.
 - `mod path` when you can't find your mods folder.

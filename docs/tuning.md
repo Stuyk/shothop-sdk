@@ -60,13 +60,13 @@ shothop --headless -- mod keys HAMMER
 | `CONTROLLED_SHOOTER_DAMAGE` | `2.0` |  |
 | `CONTROLLED_SHOOTER_HEALTH` | `10.0` |  |
 | `CONTROLLED_ROCKET_BOT_DAMAGE` | `25.0` |  |
-| `CONTROLLED_ROCKET_BOT_HEALTH` | `80.0` |  |
+| `CONTROLLED_ROCKET_BOT_HEALTH` | `30.0` |  |
 | `CONTROLLED_MINIGUN_DAMAGE` | `1.5` |  |
-| `CONTROLLED_MINIGUN_HEALTH` | `45.0` |  |
+| `CONTROLLED_MINIGUN_HEALTH` | `25.0` |  |
 | `CONTROLLED_FLYING_DRONE_DAMAGE` | `5.0` |  |
 | `CONTROLLED_FLYING_DRONE_HEALTH` | `1.0` |  |
 | `CONTROLLED_KNIFE_DASH_DAMAGE` | `20.0` |  |
-| `CONTROLLED_KNIFE_HEALTH` | `12.0` |  |
+| `CONTROLLED_KNIFE_HEALTH` | `10.0` |  |
 | `CONTROLLED_HAMMER_DAMAGE` | `25.0` |  |
 | `CONTROLLED_HAMMER_HEALTH` | `30.0` |  |
 | `CONTROLLED_HAMMER_SHOCKWAVE_DAMAGE` | `12.0` |  |
@@ -79,6 +79,7 @@ shothop --headless -- mod keys HAMMER
 | `DIFFICULTY_DAMAGE_TAKEN_MULTIPLIER` | `[1.0, 1.25, 2.0]` | All damage the player takes (enemies + hazards) |
 | `DIFFICULTY_SPAWNER_FREQUENCY_OFFSET` | `[0.0, 0.0, -1.0]` | Delta (seconds) to enemy_spawner interval |
 | `DIFFICULTY_SPAWNER_COUNT_BONUS` | `[0, 0, 1]` | Bonus concurrent & finite lifetime count on enemy_spawner |
+| `DIFFICULTY_CRATE_SURVIVAL_DROP_MULTIPLIER` | `[1.75, 1.0, 0.75]` | Multiplier on crate HP (soda) and armor shard drop chances |
 | `ENEMY_CATCH_UP_SPEED_FACTOR` | `0.5` | Chase speed added per m/s the player moves above sprint speed |
 | `ENEMY_CATCH_UP_FAR_DISTANCE_MIN` | `15.0` | Distance (m) where the far-away bonus starts |
 | `ENEMY_CATCH_UP_FAR_DISTANCE_MAX` | `40.0` | Distance (m) where the far-away bonus is at full strength |
@@ -91,7 +92,7 @@ shothop --headless -- mod keys HAMMER
 | `CONTROLLED_FLAMETHROWER_BOT_DAMAGE` | `1.0` |  |
 | `CONTROLLED_FLAMETHROWER_BOT_HEALTH` | `10.0` |  |
 | `CONTROLLED_MINE_BOT_HEALTH` | `15.0` |  |
-| `CONTROLLED_MINE_BOT_EXPLOSION_DAMAGE` | `50.0` |  |
+| `CONTROLLED_MINE_BOT_EXPLOSION_DAMAGE` | `25.0` |  |
 | `BARREL_DAMAGE` | `99.0` |  |
 | `BARREL_DAMAGE_FOR_PLAYER` | `10.0` |  |
 | `TURRET_SNIPER_DAMAGE` | `20.0` |  |

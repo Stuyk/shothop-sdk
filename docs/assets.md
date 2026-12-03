@@ -1,4 +1,4 @@
-# Sounds, music and textures
+# Sounds, music, textures and models
 
 Your mod can bring its own files. Drop them in the right folder and refer to them by name. No importing, no converting to some special format.
 
@@ -40,9 +40,15 @@ ffmpeg -i input.wav -af loudnorm=I=-20:TP=-1.5 -c:a libvorbis -q:a 6 output.ogg
 
 Change `-20` to the target from the table.
 
-## Replace built-in sounds and textures
+## Replace built-in sounds, textures and models
 
-Swap any of the game's own files: shotgun blasts, footsteps, UI clicks, wall textures, weapon skins, robots, anything. It works across the whole game, campaign included.
+Swap any of the game's own files: shotgun blasts, footsteps, UI clicks, wall textures, weapon skins, whole robot models, anything. It works across the whole game, campaign included.
+
+| Put in `replace/` | Replaces |
+|---|---|
+| `.ogg` (best), `.wav`, `.mp3` | A built-in sound |
+| `.png`, `.jpg`, `.webp`, `.tga`, `.bmp` | A built-in texture: brushes, model skins, UI |
+| `.glb`, `.gltf` (plus an optional `.json` sidecar) | A built-in 3D model. See [Models and skins](models.md) |
 
 There are two places to put replacements:
 
@@ -60,6 +66,7 @@ There are two places to put replacements:
    ```
    shothop --headless -- mod sounds shotgun
    shothop --headless -- mod textures brass
+   shothop --headless -- mod models robot
    ```
 
    ```
@@ -88,16 +95,17 @@ Now only the revolver ammo changes. Any other subfolders (`replace/shotgun/...`)
 
 - **Sounds: use `.ogg`.** `.wav` and `.mp3` only partly work. Some sounds load before mods do and keep the original.
 - **Textures: same size as the original.** A different size gets stretched to fit. `mod check` tells you when sizes don't match.
-- **Model skins have to match the model's UV layout.** Same size, same layout, your colours.
+- **Model skins have to match the model's UV layout.** Same size, same layout, your colours. `mod export-texture <name>` gives you the original as a PNG to paint over ([how](models.md#repaint-a-texture-no-blender)).
+- **Models: `.glb` or `.gltf` only.** Animations, sidecar files and model names are in [Models and skins](models.md).
 - **Replace every variation.** Lots of sounds come in sets (`_a` to `_e`) and the game picks one at random. Replace only `_a` and you hear yours one shot in five.
 - **Keep sounds about as loud as the original.** Sound effects sit around -20 LUFS.
 - Looping sounds keep looping.
 - Two mods replacing the same file? Higher `priority` wins. Your own `replace/` folder beats them all.
-- `mod sounds` and `mod textures` mark replaced files with `(replaced)`. `mod check` flags files that don't match any built-in name.
+- `mod sounds`, `mod textures` and `mod models` mark replaced files with `(replaced)`. `mod check` flags files that don't match any built-in name, and models that won't load.
 
 **Replacements are cosmetic, so leaderboards, ghosts and achievements stay on.**
 
-Examples: [`example_weapon_sounds`](../examples/mods/example_weapon_sounds) (shotgun and revolver shots) and [`example_texture_swap`](../examples/mods/example_texture_swap) (two wall textures, everywhere).
+Examples: [`example_weapon_sounds`](../examples/mods/example_weapon_sounds) (shotgun and revolver shots), [`example_texture_swap`](../examples/mods/example_texture_swap) (two wall textures, everywhere) and [`example_model_swap`](../examples/mods/example_model_swap) (gold melee robots).
 
 ## Music
 
@@ -113,7 +121,7 @@ Put `.png` (or `.jpg`, `.webp`) files in your mod's `textures/` folder. A brush 
 
 **Copy the same files into the SDK's `textures/` folder too.** That's where TrenchBroom looks, so that's how they show up in the texture browser.
 
-**`textures/` is for new textures.** Use names the game doesn't already have, like `NEON_WALL`. A built-in name always shows the built-in texture. To change one of those, put your file in `replace/` instead ([how](#replace-built-in-sounds-and-textures)).
+**`textures/` is for new textures.** Use names the game doesn't already have, like `NEON_WALL`. A built-in name always shows the built-in texture. To change one of those, put your file in `replace/` instead ([how](#replace-built-in-sounds-textures-and-models)).
 
 For a texture that isn't built in, the game checks these places, in order:
 

@@ -64,6 +64,7 @@ Send people `neon_pack.zip`. They unzip it into their mods folder, start the gam
 
 ## Where to go next
 
-- [Sounds, music and textures](assets.md) to make it look and sound like yours.
+- [Sounds, music, textures and models](assets.md) to make it look and sound like yours.
+- [Models and skins](models.md) to repaint or replace robots, weapons and props.
 - [Tuning](tuning.md) to change enemy health, damage and more.
 - [Mods](mods.md) for everything `mod.json` can do.

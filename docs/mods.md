@@ -2,7 +2,7 @@
 
 A mod is a folder inside your mods folder. That's the whole format.
 
-**Mods are data only.** Maps, sounds, music, textures and JSON. The game never runs code from a mod, so installing one can't hurt your machine.
+**Mods are data only.** Maps, sounds, music, textures, models and JSON. The game never runs code from a mod, so installing one can't hurt your machine.
 
 ## Where mods go
 
@@ -27,7 +27,7 @@ mods/
     audio/       sounds your map entities use by name
     music/       tracks for the in-level playlist
     textures/    brush textures for your maps
-    replace/     sounds and textures named like built-in ones, to swap them
+    replace/     sounds, textures and .glb/.gltf models named like built-in ones, to swap them
     data/
       game_const.json   number changes (see Tuning)
       nodes.json        per-class property changes (see Tuning)
@@ -89,7 +89,7 @@ One rule: **any gameplay tuning turns off Steam leaderboards, ghost saving and a
 | Your mod has | Leaderboards, ghosts, achievements |
 |---|---|
 | Maps, sounds, music, textures | **Still on** |
-| Sound and texture replacements (`replace/`) | **Still on** |
+| Sound, texture and model replacements (`replace/`) | **Still on** |
 | Anything in `data/game_const.json` | **Off** |
 | Anything in `data/nodes.json` | **Off** |
 
