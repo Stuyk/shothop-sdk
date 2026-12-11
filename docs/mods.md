@@ -13,7 +13,9 @@ Run `mod path` to print it, or use this table:
 | Windows | `%APPDATA%\Godot\app_userdata\Shothop\mods` |
 | Linux | `~/.local/share/godot/app_userdata/Shothop/mods` |
 
-The **OPEN FOLDER** button in **CUSTOM MAPS** opens the folder that holds both `mods` and `maps`.
+The **MODS** button on the main menu opens the full-screen **MODS & WORKSHOP** hub, with tabs for **LOADED MODS** and **BROWSE WORKSHOP**, plus a **MODS FOLDER** button to open this directory.
+
+Subscribed Steam Workshop mods live in Steam's own Workshop folder and load alongside local mods automatically. Toggling a Workshop mod on or off saves to `user://mods_state.json` so Steam updates never overwrite your settings.
 
 ## Layout
 
@@ -23,6 +25,8 @@ Only `mod.json` is required. Leave out any folder you don't need.
 mods/
   neon_pack/
     mod.json
+    preview.png          optional 16:9 thumbnail (< 1 MB) for the Mod Manager and Steam Workshop
+    workshop.json        created automatically by `mod publish` to track your Workshop item ID
     maps/        your levels (.map + optional .json and screenshot)
     audio/       sounds your map entities use by name
     music/       tracks for the in-level playlist
@@ -32,6 +36,16 @@ mods/
       game_const.json   number changes (see Tuning)
       nodes.json        per-class property changes (see Tuning)
 ```
+
+## Allowed files
+
+Only data files are allowed inside a mod:
+
+```
+.json  .map  .ogg  .wav  .mp3  .png  .jpg  .jpeg  .webp  .bmp  .tga  .glb  .gltf  .bin  .md  .txt
+```
+
+`mod check`, `mod zip` and `mod publish` reject anything else (scripts, executables, `.gd`, `.tscn`, `.tres`, `.res`, `.import`, `.pck`), and custom `.map` files are scanned for script extensions or long base64 payloads before loading (blocked with `HTTP 418`).
 
 ## mod.json
 
@@ -111,13 +125,17 @@ Your mod can't change the campaign either. The campaign levels, their sectors an
 | You changed | Shows up after |
 |---|---|
 | A map | The next time you load it |
-| Sounds, music, textures | **REFRESH** in CUSTOM MAPS |
-| `replace/` (yours or a mod's) | Restarting the game |
-| `mod.json`, sectors, a new mod | **REFRESH** in CUSTOM MAPS |
-| `data/game_const.json`, `data/nodes.json` | Restarting the game |
+| Sounds, music, textures | **REFRESH** in MODS or CUSTOM MAPS |
+| `replace/` (yours or a mod's) | Restarting the game (use the **RESTART** button in MODS) |
+| `mod.json`, sectors, a new mod | **REFRESH** in MODS or CUSTOM MAPS |
+| `data/game_const.json`, `data/nodes.json` | Restarting the game (use the **RESTART** button in MODS) |
 
 ## Installing someone else's mod
 
+**From Steam Workshop:** open **MODS** on the main menu, switch to **BROWSE WORKSHOP**, pick a mod and hit **SUBSCRIBE & INSTALL**. See [Steam Workshop](workshop.md).
+
+**From a zip:**
+
 1. Unzip it into your mods folder. You should end up with `mods/their_mod/mod.json`, not `mods/their_mod/their_mod/mod.json`.
-2. Start the game.
+2. Start the game (or hit **REFRESH** in **MODS**).
 3. Not showing up? Run `mod list`. It tells you if it failed and why.

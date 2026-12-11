@@ -80,3 +80,14 @@ Custom levels never post Steam leaderboard scores. Only the campaign does.
 ## The mod tools print nothing (Windows)
 
 Use `shothop.console.exe`, not `shothop.exe`. See [Mod tools](cli.md#find-the-game).
+
+## My Workshop upload failed
+
+- **Steam is not running:** start the Steam client, log in, and re-run `mod publish`.
+- **Disallowed file error:** remove any script, executable or Godot resource file (`.gd`, `.tscn`, `.tres`, `.res`, `.import`, `.pck`). Only data files are allowed ([list](workshop.md#allowed-files)).
+- **Other players can't see it:** accept the [Steam Workshop Legal Agreement](https://steamcommunity.com/sharedfiles/workshoplegalagreement) or check `--visibility` (`public` vs `friends`/`private`).
+- **Preview image rejected:** keep `preview.png` / `--preview` under 1 MB.
+
+## HTTP 418 when loading a custom map
+
+Shothop scans custom `.map` files before loading and stops with **HTTP 418** if the raw `.map` text references a script extension (`.bat`, `.ps1`, `.sh`, `.py`, `.js`, etc.) or a base64-encoded string longer than 25 characters. Run `mod check <id>` to see the exact file and reason.

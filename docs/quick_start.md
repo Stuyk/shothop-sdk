@@ -56,6 +56,16 @@ Your sector now has two levels. It shows in the lounge terminal under **SECTOR D
 
 ## 7. Share it
 
+Publish straight to Steam Workshop (with Steam running):
+
+```
+shothop --headless -- mod publish neon_pack --note "First release"
+```
+
+Drop a `preview.png` (under 1 MB) in `mods/neon_pack/` for the thumbnail. More options in [Steam Workshop](workshop.md).
+
+Or pack a zip to share manually:
+
 ```
 shothop --headless -- mod zip neon_pack
 ```
@@ -64,6 +74,7 @@ Send people `neon_pack.zip`. They unzip it into their mods folder, start the gam
 
 ## Where to go next
 
+- [Steam Workshop](workshop.md) to publish, update and browse mods in-game.
 - [Sounds, music, textures and models](assets.md) to make it look and sound like yours.
 - [Models and skins](models.md) to repaint or replace robots, weapons and props.
 - [Tuning](tuning.md) to change enemy health, damage and more.

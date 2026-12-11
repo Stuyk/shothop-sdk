@@ -62,7 +62,7 @@ shothop --headless -- mod keys HAMMER
 | `CONTROLLED_ROCKET_BOT_DAMAGE` | `25.0` |  |
 | `CONTROLLED_ROCKET_BOT_HEALTH` | `30.0` |  |
 | `CONTROLLED_MINIGUN_DAMAGE` | `1.5` |  |
-| `CONTROLLED_MINIGUN_HEALTH` | `25.0` |  |
+| `CONTROLLED_MINIGUN_HEALTH` | `42.0` |  |
 | `CONTROLLED_FLYING_DRONE_DAMAGE` | `5.0` |  |
 | `CONTROLLED_FLYING_DRONE_HEALTH` | `1.0` |  |
 | `CONTROLLED_KNIFE_DASH_DAMAGE` | `20.0` |  |
@@ -146,5 +146,6 @@ Your value lands before the object sets itself up. **If the object sets that sam
 
 1. **Map entities read their own properties.** A jump pad's force, a light's colour, an alarm's spin speed all come from what you set in TrenchBroom. Change those in the map instead.
 2. **Enemy health and damage come from `game_const.json`.** Use that file for them.
+3. **Engine, UI and loader classes (and path, script, URL or cache properties) are protected** for safety and ignored by `nodes.json`.
 
-Rule of thumb: try it, then run `mod check`. If it's valid but nothing changes in game, it's one of those two.
+Rule of thumb: try it, then run `mod check`. If it's valid but nothing changes in game, it's one of those.

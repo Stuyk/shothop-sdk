@@ -358,7 +358,7 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 | `area_no_sprint` | brush | Forces the player to walk (no sprinting) while inside the volume. Walking starts once the player is on the ground and not sliding. |
 | `area_remove_ammo` | brush | Strips ammo on entry (pairs with `logic_remove_ammo` logic). |
 | `area_remove_weapons` | brush | Removes both weapons and all ammo when the player enters, then deletes itself. |
-| `area_secret_unlock` | brush | Unlocks a secret by `secret_int` id on entry. |
+| `area_secret_unlock` | brush | Unlocks a secret on player entry. Secret index is assigned automatically at map load. |
 | `area_toggle_bool` | brush | Sets a named save-state boolean to true on entry (auto-saves). |
 | `area_trigger` | brush | General-purpose trigger volume; `is_button`/`is_player_only`/`keycard`/`ms_timeout`/`trigger_once`/`uid_to_invoke`/`emit_bus`. See 2.3–2.4. |
 | `area_weather` | brush | Sets local weather (`weather_type`: 0 none / 1 rain / 2 snow / 3 ash / 4 sandstorm). |
@@ -381,7 +381,7 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 |---|---|---|
 | `decor_cat` | point | A decorative cat model |
 | `decor_fireflies` | point | Ambient flying bug swarm. |
-| `decor_graffiti` | brush | Wall graffiti projection brush (`flip_x`). Automatically selects graffiti texture (0-17) based on brush world position; non-destructible; avoids decal limits (32 max). |
+| `decor_graffiti` | brush | Wall graffiti projection brush (`flip_x`, `flip_y`, `is_spooky`). Automatically selects normal graffiti (0-30) or spooky graffiti (0-9 when `is_spooky` is set) based on brush world position; non-destructible; avoids decal limits (32 max). |
 | `decor_plant_bush_1` | point | Decorative bush used for ground cover and scene composition. |
 | `decor_plant_bush_2` | point | Decorative bush used for ground cover and scene composition. |
 | `decor_plant_tropical_1` | point | Decorative tropical plant instance used for level decoration and atmosphere. |
@@ -446,7 +446,7 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 | Classname | Type | Purpose |
 |---|---|---|
 | `info_cinecam` | point | Cinematic camera viewpoint used during round complete when End Map Replay is disabled. Cycles through placed cinecams to showcase scenic areas of the map. |
-| `info_environment` | point | Sets environment/skybox/sun preset (`environment` index 1/5/6/7/8/9) plus sun color/direction/energy, with optional `random_earthquakes` toggle (20s–45s interval). |
+| `info_environment` | point | Sets environment/skybox/sun preset (`environment` index 1/5/6/7/8/9) plus sun color/direction/energy, clouds, celestial body, sky rotation and shooting stars. |
 | `info_light_cone` | point | Fake volumetric light shaft: an unshaded additive cone with soft edges that fades out near the camera. No real light; pair it with a `light_*`. |
 | `info_map_data` | point | Per-level config: hub flag, disabled weapons, default flashlight, disabled music, kill depth, start VO. One per map. |
 | `info_player_spawn` | point | Player spawn/respawn point. One (or more) required per map. |
@@ -524,7 +524,7 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 |---|---|---|
 | `mover_brush` | brush | Moves a brush `move_distance` along `direction` at `move_speed` when triggered; `toggleable` for back-and-forth. |
 | `mover_crusher` | brush | Configurable crushing block: extends to a `uid_to_move_to` marker, becomes lethal at max extension, retracts back to start, repeats; supports `fake_crush_count` fake-out jabs plus delay/pause tuning. No trigger required. |
-| `mover_elevator` | brush | Rides the player to a `marker_target` and back; see 2.5. |
+| `mover_elevator` | brush | Rides the player to a `marker_target` and back (`crush` defaults to `1` to crush players/enemies underneath while descending); see 2.5. |
 | `mover_explosion_force` | brush | Frozen brush that gets a physics impulse (`direction`, `direction_spread`, `force`, `force_variation`, `torque_scale`) when triggered. |
 | `mover_loop` | brush | Loops back to start instantly on reaching `move_distance`. |
 | `mover_loop_smooth` | brush | Same, but loops back smoothly rather than teleporting. |
@@ -546,6 +546,7 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 | `pickup_medkit` | point | Standard medkit pickup that restores player health when collected. |
 | `pickup_medkit_permanent` | point | Persistent medkit that heals the player. |
 | `pickup_revolver` | point | Revolver weapon pickup that grants the player the revolver and its starting ammunition when collected. |
+| `pickup_floppy_disk` | point | Collectible easter-egg floppy disk (optional `floppy_id`). Saved on pickup, hidden on revisit, readable in the Lounge Terminal under External Media; does not count toward 100% runs. |
 | `pickup_scrap` | point | Scrap collectible picked up by the player. |
 | `pickup_shotgun` | point | Shotgun weapon pickup that gives the player a shotgun and initial shells upon collection. |
 
@@ -608,12 +609,13 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 | Classname | Type | Purpose |
 |---|---|---|
 | `world_crystal` | brush | Glowing crystal structure brush. Quake-style procedural crystal shader at 32 texels/m (pixel-snapped base-to-tip gradient over the group height, no dither, per-face shade, brush texture screen-blended at 0.9, subtle animated rising light band + facet glint on top). Semi-translucent, no light (`color` default cyan, `glow`, `opacity` default 0.85). |
-| `world_footstep_surface` | brush | Marks a surface as queryable for footstep sound selection. |
 | `world_ice` | brush | Static solid that reduces player traction (slippery). |
 | `world_player_clip` | brush | Invisible barrier that blocks the player from entering an area, but allows projectiles and enemies to pass through. |
 | `world_power_wire` | brush | Powered wire. Keeps the brush texture; when powered, the strands sparkle white-hot over a dim `color` glow. Sparks follow the texture, so it works in any direction (align the texture with the wire). On if `powered`, or save boolean `save_flag` is true, or its `uid` is invoked (any one). With `powered` set, each uid invoke toggles it off/on; otherwise it stays on. Also `glow`. |
 | `world_refraction_glass` | brush | Standard refraction glass brush. Frosted, ribbed glass that blurs what is behind it. The look is fixed so all glass in the game matches. |
+| `world_scrolling_brush` | brush | Scrolls the brush's texture in `direction` at `scroll_speed` (m/s), with optional conveyor belt movement (`enable_movement`, `move_direction`, `move_speed`) and optional toggleable `uid`. |
 | `world_window` | brush | Marks a brush as an indestructible window. |
+| `scrap_reward_vending_machine` | brush | Campaign reward vending machine brush (activates at 45/45 campaign scrap and drops the reward floppy disk for the Lounge Terminal weapon skins toggle). |
 
 ## 5. Troubleshooting
 

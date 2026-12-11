@@ -1,6 +1,6 @@
 # Shothop SDK
 
-Everything you need to make maps and mods for **Shothop**.
+Everything you need to make maps and mods for [**Shothop**](https://store.steampowered.com/app/4298650). Browse and install community mods on the [Shothop Steam Workshop](https://steamcommunity.com/app/4298650/workshop/) or right inside the game's **MODS** menu.
 
 A Shothop mod is a folder. Maps, sounds, music, textures, models and a bit of JSON. No code, no engine, no build step. You drop the folder in, start the game, and play it.
 
@@ -38,12 +38,12 @@ Textures now show in the texture browser, and right-clicking the 3D view gives y
 
 ## The mod tools
 
-The game has a few terminal commands built in. They make a mod for you, check it for mistakes, and pack it up to share:
+The game has a few terminal commands built in. They make a mod for you, check it for mistakes, pack it as a zip, or publish it straight to Steam Workshop:
 
 ```
 shothop --headless -- mod new neon_pack "Neon Pack"
 shothop --headless -- mod check neon_pack
-shothop --headless -- mod zip neon_pack
+shothop --headless -- mod publish neon_pack --note "First release"
 ```
 
 **Read [Mod tools](docs/cli.md) first.** It shows where the game lives on your machine and the exact command for your OS.
@@ -54,6 +54,7 @@ shothop --headless -- mod zip neon_pack
 |---|---|
 | [Your first mod in 10 minutes](docs/quick_start.md) | You're starting out |
 | [Mods](docs/mods.md) | You want the full mod folder and `mod.json` reference |
+| [Steam Workshop](docs/workshop.md) | You want to browse, install or publish mods on Steam Workshop |
 | [Mod tools](docs/cli.md) | You want every terminal command |
 | [Maps](docs/maps.md) | You're building levels: metadata, screenshots, linking levels together |
 | [Sounds, music, textures and models](docs/assets.md) | You're adding your own files, or replacing the game's |

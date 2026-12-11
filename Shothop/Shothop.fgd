@@ -64,6 +64,7 @@ Properties:
 Properties:
 - is_hub_elevator: If true, elevator behaves as a hub transport between multiple markers.
 - is_remote_triggered: If true, elevator only moves when triggered remotely via name/target.
+- crush: If true (default), the platform kills players and enemies underneath it while moving down.
 - is_toggleable: If true, elevator only moves when invoked (switch, trigger). Each invoke toggles it between its start and uid_to_move_to. Ignores player presence, stop_at_end and is_remote_triggered.
 - uid: Unique id for this entity. Other entities reference it by this value.
 - pause_at_top: Time in milliseconds to pause at the top/stop destination before returning down.
@@ -71,6 +72,7 @@ Properties:
 - stop_at_end: If true, elevator disables itself permanently once it reaches its stop destination (no return trip, no further use).
 - uid_to_move_to: The uid of the marker/waypoint to move to." 
 [
+	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 	is_hub_elevator(choices) : "If true, elevator behaves as a hub transport between multiple markers." : 0 = 
 	[
 		0 : "No"
@@ -86,7 +88,11 @@ Properties:
 		0 : "No"
 		1 : "Yes"
 	]
-	uid(string) : "Unique id for this entity. Other entities reference it by this value." : ""
+	crush(choices) : "If true (default), the platform kills players and enemies underneath it while moving down." : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	pause_at_top(integer) : "Time in milliseconds to pause at the top/stop destination before returning down." : 3000
 	speed(float) : "Movement speed of the elevator platform." : "10.0"
 	stop_at_end(choices) : "If true, elevator disables itself permanently once it reaches its stop destination (no return trip, no further use)." : 0 = 
@@ -94,8 +100,8 @@ Properties:
 		0 : "No"
 		1 : "Yes"
 	]
+	uid(string) : "Unique id for this entity. Other entities reference it by this value." : ""
 	uid_to_move_to(string) : "The uid of the marker/waypoint to move to." : ""
-	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 ]
 
 @SolidClass color(204 204 204) = water_transparent : "Creates a water hazard, instant-death needs to be toggled on to kill the player if they touch it.
@@ -423,11 +429,6 @@ Properties:
 		0 : "No"
 		1 : "Yes"
 	]
-	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
-]
-
-@SolidClass color(204 204 204) = world_footstep_surface : "Marks the surface to be queryable for footstep noises" 
-[
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 ]
 
@@ -885,12 +886,8 @@ Properties:
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 ]
 
-@SolidClass color(204 204 204) = area_secret_unlock : "Unlocks a secret
-
-Properties:
-- secret_int: Integer identifier for the secret unlock state to set." 
+@SolidClass color(204 204 204) = area_secret_unlock : "Unlocks a secret on player entry. Secret index is assigned automatically at map load." 
 [
-	secret_int(integer) : "Integer identifier for the secret unlock state to set." : 0
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 ]
 
@@ -1224,7 +1221,6 @@ Properties:
 - light_color: The color of the Sun/directional light.
 - light_direction: The Vector3 direction angle of the directional sunlight.
 - light_energy: The brightness multiplier for directional sunlight.
-- random_earthquakes: Enables periodic random rolling earthquakes with camera shake and rumble.
 - clouds: Spawns the procedural sky cloud layer above the map.
 - celestial_body: Spawns the sun/moon in the sky.
 - sky_rotation: Slowly rotates the skybox over time.
@@ -1257,11 +1253,6 @@ Properties:
 	light_color(color255) : "The color of the Sun/directional light." : "238 217 212"
 	light_direction(string) : "The Vector3 direction angle of the directional sunlight." : "-60.0 150.0 0.0"
 	light_energy(float) : "The brightness multiplier for directional sunlight." : "1.0"
-	random_earthquakes(choices) : "Enables periodic random rolling earthquakes with camera shake and rumble." : 0 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
 	shooting_stars(choices) : "Spawns frequent distant shooting stars (and the odd fireball) across the sky." : 0 = 
 	[
 		0 : "No"
@@ -1454,12 +1445,18 @@ Properties:
 2 = arctic
 
 Properties:
+- enable_light: If true (default), bakes emissive VoxelGI bounce light from acid and lava surfaces into surrounding walls and pillars.
 - enable_sound: If true (default), spawns ambient wave audio for lava and arctic fluids. Set to false to disable spawning the sound node.
 - fluid_type: 0 = Acid (green, faster ripples), 1 = Lava (orange, slower viscous glow), 2 = Arctic (icy blue-white, tall jagged waves).
 - instant_kill: If true, touching this fluid instantly kills the player. Otherwise, it deals periodic damage.
 - subdivisions: Grid resolution of the fluid surface mesh. Higher = smoother waves, more verts.
 - teleport_name: Optional marker name to teleport the player on death/restart." 
 [
+	enable_light(choices) : "If true (default), bakes emissive VoxelGI bounce light from acid and lava surfaces into surrounding walls and pillars." : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	enable_sound(choices) : "If true (default), spawns ambient wave audio for lava and arctic fluids. Set to false to disable spawning the sound node." : 1 = 
 	[
 		0 : "No"
@@ -2044,17 +2041,29 @@ Properties:
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 ]
 
-@SolidClass color(204 204 204) = decor_graffiti : "Graffiti brush entity. Stretches a graffiti texture onto the brush geometry with alpha transparency. Automatically selects from graffiti images (0-30) based on world position. Not destructible. Avoids decal limits (32 max).
+@SolidClass color(204 204 204) = decor_graffiti : "Graffiti brush entity. Stretches a graffiti texture onto the brush geometry with alpha transparency. Automatically selects from normal graffiti images (0-30) or spooky_graffiti (0-9, when is_spooky is true) based on world position. Not destructible. Avoids decal limits (32 max).
 
 Properties:
-- flip_x: If true, horizontally flips the projected graffiti." 
+- flip_x: If true, horizontally flips the projected graffiti.
+- flip_y: If true, vertically flips the projected graffiti.
+- is_spooky: If true, selects from the spooky_graffiti set (psychotic scrawlings) instead of normal lore graffiti." 
 [
+	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 	flip_x(choices) : "If true, horizontally flips the projected graffiti." : 0 = 
 	[
 		0 : "No"
 		1 : "Yes"
 	]
-	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
+	flip_y(choices) : "If true, vertically flips the projected graffiti (useful for orienting floor/ceiling tags)." : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	is_spooky(choices) : "If true, selects from the spooky_graffiti set (psychotic scrawlings) instead of normal lore graffiti." : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 ]
 
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = decor_vegetation_bush : "Vegetation bush. Automatically selects one of 8 bush models (tree_pack/bushXX) based on world position, so placement is deterministic across builds.
@@ -2407,6 +2416,49 @@ Properties:
 ]
 
 @SolidClass color(204 204 204) = area_no_sprint : "Forces the player to walk (no sprinting) while inside this brush volume. Walking starts once the player is on the ground and not sliding, the same as holding the walk key." 
+[
+	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_floppy_disk : "Collectible easter-egg floppy disk (one per level). Saved on pickup, hidden on revisit, and readable on the Lounge Terminal under External Media; does not count toward 100% runs." 
+[
+	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
+	floppy_id(string) : "Optional canonical level id override (e.g. alpha_zone_01). Leave blank to use the current level." : ""
+]
+
+@SolidClass color(204 204 204) = world_scrolling_brush : "Scrolls the brush's texture across all faces in a chosen direction, with optional conveyor belt movement when standing on it.
+
+TrenchBroom Direction Helper (matches TrenchBroom's RGB axis arrows):
+  1 0 0   = +X (Red arrow / East / angle 0)
+  -1 0 0  = -X (West / angle 180)
+  0 1 0   = +Y (Green arrow / North / angle 90)
+  0 -1 0  = -Y (South / angle 270)
+  0 0 1   = +Z (Blue arrow / Up)
+  0 0 -1  = -Z (Down)
+  Diagonals work too (e.g. 1 1 0) and are normalized automatically.
+
+Properties:
+- direction: TrenchBroom X Y Z direction the texture scrolls toward (see helper above).
+- scroll_speed: Texture scroll speed in meters/second (matches move_speed 1:1; negative reverses).
+- enable_movement: If true, standing on this brush carries the player (and enemies/objects) like a conveyor belt.
+- move_direction: Optional separate TrenchBroom X Y Z direction for physical movement. Leave 0 0 0 to use direction.
+- move_speed: Conveyor movement speed in meters/second when enable_movement is true.
+- uid: Optional uid. Invoking it toggles scrolling and movement on/off." 
+[
+	direction(string) : "TrenchBroom X Y Z direction the texture scrolls toward. 1 0 0 = +X (Red/East), -1 0 0 = -X (West), 0 1 0 = +Y (Green/North), 0 -1 0 = -Y (South), 0 0 1 = +Z (Blue/Up), 0 0 -1 = -Z (Down)." : "1.0 0.0 0.0"
+	scroll_speed(float) : "Texture scroll speed in meters/second (matches move_speed 1:1; negative reverses direction)." : "2.0"
+	enable_movement(choices) : "If true, standing on this brush moves you in move_direction (or direction) at move_speed." : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	move_direction(string) : "Optional TrenchBroom X Y Z movement direction (1 0 0 = Red/+X, 0 1 0 = Green/+Y, 0 0 1 = Blue/+Z). Leave 0 0 0 to match direction." : "0.0 0.0 0.0"
+	move_speed(float) : "Conveyor movement speed in meters/second when enable_movement is true." : "4.0"
+	uid(string) : "Optional uid. Invoking this uid toggles scrolling and movement on/off." : ""
+	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
+]
+
+@SolidClass color(204 204 204) = scrap_reward_vending_machine : "Reward vending machine brush. Only activates when the player has 3/3 unique scrap on all 15 campaign levels (45/45 total). Spits out a unique reward floppy disk that unlocks the weapon skins toggle in the Lounge Terminal." 
 [
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 ]

@@ -42,6 +42,7 @@ Each command takes a few seconds, since it's the whole game starting up.
 | `mod enable <id>` | Turns a mod on |
 | `mod disable <id>` | Turns a mod off without deleting it |
 | `mod zip <id> [out.zip]` | Packs a mod into one zip to share |
+| `mod publish <id> [options]` | Uploads or updates a mod on Steam Workshop (`--note`, `--visibility`, `--preview`) |
 | `mod keys [filter]` | Lists every tuning key and its default |
 | `mod classes [filter]` | Lists class names for `data/nodes.json` |
 | `mod props <Class>` | Lists one class's properties and defaults |
@@ -106,8 +107,9 @@ What it checks:
 7. Every level listed in a sector has a map.
 8. Music files can be read.
 9. Every file in `replace/` matches a built-in sound, texture or model, the replacement took, and texture sizes match.
-10. Every `.glb`/`.gltf` in `replace/` loads, and its sidecar `.json` (if any) is valid.
-11. Tuning keys and values are real and the right type.
+10. Every `.glb`/`.gltf` in `replace/` loads, its sidecar `.json` (if any) is valid, and `.gltf` files don't use unsafe external paths.
+11. Tuning keys and values are real and the right type, and `data/nodes.json` doesn't target protected engine classes or path/script properties.
+12. Every file in the mod has an allowed data-only extension, and `.map` files pass the `HTTP 418` safety scan.
 
 Leave out the id to check every mod at once. It exits with code 1 when it finds errors, so you can use it in scripts.
 
@@ -117,13 +119,29 @@ Leave out the id to check every mod at once. It exits with code 1 when it finds 
 shothop --headless -- mod zip neon_pack
 ```
 
-Makes `mods/neon_pack.zip` with your mod folder inside. Give it a second argument to save it somewhere else:
+Makes `mods/neon_pack.zip` with your mod folder inside. Runs the security check first and blocks packing if disallowed files are present. Give it a second argument to save it somewhere else:
 
 ```
 shothop --headless -- mod zip neon_pack C:/Users/you/Desktop/neon_pack.zip
 ```
 
 Players unzip it into their mods folder. Done.
+
+## mod publish
+
+```
+shothop --headless -- mod publish neon_pack --note "First release"
+```
+
+Uploads a local mod to Steam Workshop (requires the Steam client to be open and logged in). Runs security checks and `mod check` first, auto-tags your mod from its folders, and saves the Workshop item ID to `workshop.json` so future runs update the same item.
+
+Optional flags:
+
+- `--note "..."` / `-m "..."`: changelog text for the Workshop page.
+- `--visibility public|friends|private|unlisted` (default: `public`).
+- `--preview path.png`: custom thumbnail image under 1 MB (otherwise uses `preview.png`, first map screenshot, or a fallback icon).
+
+Full walkthrough in [Steam Workshop](workshop.md).
 
 ## Looking stuff up
 
