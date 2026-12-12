@@ -89,16 +89,86 @@ mods/
 | `muzzle_node` | `"Muzzle"` | Name of a `Node3D` / empty inside the `.glb` where tracers, muzzle flash, light, and casings spawn |
 | `barrel_mesh` | `""` | Optional `MeshInstance3D` name inside the `.glb` that glows red-hot as you fire |
 | `barrel_spin_mesh` | `""` | Optional `Node3D` name inside the `.glb` that spins around local Z while firing or using `spin_barrel` alt-fire |
+| `emissive_mesh` | `""` | Optional `MeshInstance3D` name inside the `.glb` whose emission brightness reacts dynamically |
+| `emissive_color` | `hud.accent_color` | Hex emission tint for `emissive_mesh` |
+| `emissive_mode` | `"fire_pulse"` | `"fire_pulse"` (flash on shot), `"ammo"` (scales with clip %), `"heat"` (scales with barrel heat), or `"charge"` (scales with charge/spin) |
+| `emissive_max_energy` | `3.5` | Peak emission energy (`0.0`–`12.0`) for `emissive_mesh` |
+| `overheat` | `{}` | Optional true overheat & venting block: `{ "lock_ms": 1400, "cool_rate": 1.0, "smoke": true }` (when `barrel_heat` hits `1.0`, locks firing, vents smoke, plays `"overheat"` audio/anim/camera effects, and shows `OVERHEAT` on the HUD gauge) |
+
+## 3D viewmodel & Blender setup
+
+Export your viewmodel as **glTF Binary (`.glb`)** (Blender default **+Y Up** enabled). Shothop automatically applies viewmodel Z-clip depth at runtime so your gun never clips into walls.
+
+### Orientation & scale
+- **Forward direction:** point the barrel down **`-Z`** in Godot (which is **`+Y`** in Blender with default glTF export).
+- **Origin `(0, 0, 0)`:** place the root origin at the weapon's grip/pivot so recoil, sway, and melee swings rotate naturally from the hand.
+- **Scale:** author in real-world meters — roughly `0.45m`–`0.75m` long for rifles/launchers and `0.55m`–`0.85m` tall for melee weapons — then fine-tune screen placement with `model_offset` (e.g. `[0.22, -0.22, -0.44]`).
+- **Materials:** Shothop uses clean flat scalar materials (base color + metallic/roughness values, no heavy PBR texture maps required). Keep materials simple and readable.
+
+### Exact node names inside your `.glb`
+
+Shothop searches your `.glb` scene tree by **exact, case-sensitive node name** (matching what you put in your JSON). Using these standard names gives you every built-in visual effect automatically:
+
+| Recommended node name | Blender object type | JSON field | What it unlocks |
+|---|---|---|---|
+| `Muzzle` | Empty (`Plain Axes`) placed right at the barrel tip | `"muzzle_node": "Muzzle"` (default) | Exact spawn point for bullets/beams/rockets, 3D muzzle flash, muzzle light flash, and shell casing ejection |
+| `Barrel` | Separate `Mesh` object (becomes `MeshInstance3D`) | `"barrel_mesh": "Barrel"` | Automatic red-hot **barrel heat glow** shader as you fire (`barrel_heat_per_shot`). Must be an actual Mesh object, not an Empty |
+| `BarrelSpin` | `Mesh` or Empty parent centered on the barrel's Z axis | `"barrel_spin_mesh": "BarrelSpin"` | Spins smoothly around its local **Z axis** while firing or holding `spin_barrel` alt-fire (e.g. minigun rotary barrels) |
+| `Core` / `Coils` | Separate `Mesh` object (becomes `MeshInstance3D`) | `"emissive_mesh": "Core"` | Dynamic emission glow driven by `emissive_mode` (`fire_pulse`, `ammo`, `heat`, or `charge`) |
+| Any named part (`Bolt`, `Slide`, `Mag`, `Barrel`, etc.) | Any `Mesh` or Empty | `"node": "Bolt"` inside `procedural_animations` | Can be moved, rotated, or scaled in JSON relative to its rest pose in the `.glb` (`[0, 0, 0]` always returns it cleanly to its mounted rest position) |
+
+**Tip:** Keep `Barrel` (or `Slide` / `Bolt`) as its **own separate object** in Blender rather than joining everything into one mesh — that way it can both glow hot via `barrel_mesh` and kick back via `procedural_animations` (`"node": "Barrel"`, `"parallel": true`).
+
+### Exact animation clip names (baked Blender animations)
+
+If your `.glb` contains baked animations (exported via Blender's NLA tracks so they become clips on Godot's `AnimationPlayer`), map them in the `"animations"` block of your JSON:
+
+```json
+"animations": {
+  "draw": "draw",
+  "fire": ["fire_1", "fire_2", "fire_3"],
+  "alt_fire": "alt_fire",
+  "reload": "reload",
+  "overheat": "vent"
+}
+```
+
+The engine looks up these slots on the `.glb`'s `AnimationPlayer`. Each slot accepts either a **single clip name string** or an **array of clip names** (cycles through them in order on every shot/swing):
+
+| JSON slot | Recommended Blender Action / NLA name | When it plays |
+|---|---|---|
+| `"draw"` | `draw` | Equipping / swapping to the weapon |
+| `"fire"` | `fire` (or `["fire_1", "fire_2"]`) | Primary fire / melee swing |
+| `"alt_fire"` | `alt_fire` | Secondary fire (falls back to `"fire"` if omitted) |
+| `"reload"` | `reload` | Reloading (when `auto_reload: true`) |
+| `"overheat"` | `overheat` | Venting when `overheat.lock_ms > 0` triggers |
+
+**Playback priority:**
+1. Baked `.glb` `AnimationPlayer` clip (if `"animations.<slot>"` is set and the clip exists in the `.glb`)
+2. JSON keyframe animation (`"procedural_animations.<slot>"` — supports `"draw"`, `"fire"`, `"fire_combo_2"`, `"alt_fire"`, `"reload"`)
+3. Built-in procedural recoil / swing fallback
+
+If you want alternating melee combos (`fire` + `fire_combo_2`), distinct `alt_fire` animations, or impact-synced melee hit frames (`"impact": true`), leave `"animations"` empty and author them in `"procedural_animations"` instead.
 
 ## Audio (`audio`)
 
-Each slot accepts either a sound file name from your mod's `audio/` folder (without extension) or any built-in sound name (`mod sounds`):
+Each slot accepts either a **single sound name** or an **array of sound names** (picks randomly without repeating the same variant twice in a row) from your mod's `audio/` folder or any built-in sound (`mod sounds`):
+
+```json
+"audio": {
+  "fire": ["shot_a", "shot_b", "shot_c"],
+  "alt_fire": "alt_shot",
+  "draw": "equip",
+  "overheat": "steam_vent"
+}
+```
 
 - `fire` — primary fire / melee swing
 - `alt_fire` — secondary fire
 - `reload` — reload start
 - `draw` — weapon equip
 - `empty` — dry-fire click
+- `overheat` — overheat vent hiss (when `overheat.lock_ms > 0`)
 
 ## HUD & Crosshairs (`hud`)
 
@@ -145,6 +215,10 @@ Drop any combination of strings into `"effects": [...]`:
 | `"speed_boost_on_kill"` | Brief movement speed burst on kill |
 | `"air_crit"` | 1.5x damage + air-shot particles while airborne |
 | `"overcharge_last_round"` | 2x damage + golden tracer + camera punch on the final round in the clip |
+| `"ricochet_seek"` | Bouncing shots (`bounces > 0`) snap toward the nearest enemy within 22m after a wall bounce |
+| `"oil_slick"` | Impacts coat the surface in ignitable oil puddles (combos with `"dragonfire"` or barrels) |
+| `"ramp_fire_rate"` | Holding the trigger accelerates fire rate up to 2.2x faster (classic chaingun ramp-up) |
+| `"shock_stun"` | Hits shock-flash and briefly slow/stagger enemies with electric sparks (and deal bonus damage in water) |
 
 ## VFX (`vfx`)
 
@@ -208,6 +282,23 @@ Keyframe fields:
 - `node: "<NodeName>"`: animate a child node inside your `.glb` (for example `"Barrel"` sliding back on recoil).
 - `parallel: true`: run this keyframe simultaneously with the previous keyframe (great for animating the weapon pivot and `"Barrel"` at the same time).
 - `impact: true`: on melee weapons, syncs hit detection to the apex of this keyframe.
+
+### Animating multiple parts & alternating combos
+
+- **Multiple parts at once:** stack keyframes with `"node": "<PartName>"` and `"parallel": true` inside the same slot to move the whole gun, slide `"Barrel"` back, and kick `"Bolt"` simultaneously:
+
+```json
+"fire": [
+  { "pos": [0.0, 0.02, 0.12], "rot_deg": [8.5, 0, 0], "duration": 0.055, "trans": "expo", "ease": "out" },
+  { "node": "Barrel", "pos": [0.0, 0.0, 0.06], "duration": 0.055, "trans": "expo", "ease": "out", "parallel": true },
+  { "node": "Bolt", "pos": [0.0, 0.0, 0.09], "duration": 0.045, "trans": "expo", "ease": "out", "parallel": true },
+  { "pos": [0.0, 0.0, 0.0], "rot_deg": [0, 0, 0], "duration": 0.22, "trans": "quad", "ease": "out" },
+  { "node": "Barrel", "pos": [0.0, 0.0, 0.0], "duration": 0.20, "trans": "back", "ease": "out", "parallel": true },
+  { "node": "Bolt", "pos": [0.0, 0.0, 0.0], "duration": 0.16, "trans": "quad", "ease": "out", "parallel": true }
+]
+```
+
+- **Multiple variants for one slot:** wrap multiple keyframe sequences inside an outer array `[ [ ... ], [ ... ] ]` to cycle through as many variants as you want (e.g. a 3-hit melee combo or varied recoil kicks), or define `"fire"` + `"fire_combo_2"` for a quick 2-hit melee toggle. `"overheat"` is also supported when `overheat.lock_ms > 0`.
 
 ## Camera Movement Effects (`camera_effects`)
 
