@@ -32,6 +32,7 @@ mods/
     music/       tracks for the in-level playlist
     textures/    brush textures for your maps
     replace/     sounds, textures and .glb/.gltf models named like built-in ones, to swap them
+    locale/      JSON translation packs (e.g. locale/pl.json, see Translations)
     data/
       game_const.json   number changes (see Tuning)
       nodes.json        per-class property changes (see Tuning)

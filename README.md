@@ -10,6 +10,7 @@ A Shothop mod is a folder. Maps, sounds, music, textures, models and a bit of JS
 2. **I want a full mod.** Same setup, then do [Your first mod in 10 minutes](docs/quick_start.md), or copy one from [`examples/`](examples).
 3. **I want to tweak numbers.** Read [Tuning](docs/tuning.md). You don't even need TrenchBroom.
 4. **I want to reskin or replace a robot, weapon or prop.** Read [Models and skins](docs/models.md). No TrenchBroom either.
+5. **I want to translate the game into another language.** Read [Translations](docs/translations.md) and grab [`locale/en_template.json`](locale/en_template.json). No TrenchBroom needed.
 
 ## What's in here
 
@@ -18,6 +19,7 @@ A Shothop mod is a folder. Maps, sounds, music, textures, models and a bit of JS
 | `Shothop/` | TrenchBroom game config and entity definitions (`Shothop.fgd`) |
 | `textures/` | Every built-in brush texture, so TrenchBroom can show them |
 | `trenchbroom/` | Models TrenchBroom uses to preview entities |
+| `locale/` | Full English JSON translation template (`en_template.json`) |
 | `docs/` | The guides |
 | `examples/` | A working example of every kind of mod. Copy one in and play it |
 
@@ -59,6 +61,7 @@ shothop --headless -- mod publish neon_pack --note "First release"
 | [Maps](docs/maps.md) | You're building levels: metadata, screenshots, linking levels together |
 | [Sounds, music, textures and models](docs/assets.md) | You're adding your own files, or replacing the game's |
 | [Models and skins](docs/models.md) | You want to repaint or replace a 3D model |
+| [Translations](docs/translations.md) | You want to translate Shothop into another language (JSON) |
 | [Tuning](docs/tuning.md) | You want to change health, damage and other numbers |
 | [Troubleshooting](docs/troubleshooting.md) | Something doesn't show up or doesn't work |
 | [Entity reference](docs/fgd_guide.md) | You need what an entity does and its properties |

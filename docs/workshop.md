@@ -35,6 +35,7 @@ What happens:
 | `music/` | `Music` |
 | `textures/` | `Textures` |
 | `replace/` | `Replacements` |
+| `locale/` | `Translations` |
 | `data/game_const.json` or `data/nodes.json` | `Gameplay Tuning` |
 
 4. When it finishes, it prints the Steam Workshop URL.
