@@ -34,13 +34,17 @@ mods/
   "font": "auto",
   "author": "YourName",
   "strings": {
-    "ui_and_menus": {
-      "PLAY": "GRAJ",
-      "OPTIONS": "OPCJE",
-      "BACK": "WRÓĆ"
+    "ui_short": {
+      "UI_START": "START",
+      "UI_OPTIONS": "OPCJE",
+      "UI_BACK": "WRÓĆ"
+    },
+    "ui_descriptions": {
+      "TEXT_PLACE_CUSTOM_MAP_FILES_9F9D": "Umieść pliki .map w folderze user maps."
     },
     "emails": {
-      "Radio Replacement Request": "Wniosek o wymianę radia"
+      "EMAIL_RADIO_REQUEST_EMAIL_SUBJECT": "Wniosek o wymianę radia",
+      "EMAIL_RADIO_REQUEST_EMAIL_BODY": "Zarząd wykrył zniszczenie mienia firmy..."
     }
   }
 }
