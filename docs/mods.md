@@ -32,6 +32,7 @@ mods/
     music/       tracks for the in-level playlist
     textures/    brush textures for your maps
     replace/     sounds, textures and .glb/.gltf models named like built-in ones, to swap them
+    weapons/     custom weapon definitions (*.json, see Custom weapons)
     locale/      JSON translation packs (e.g. locale/pl.json, see Translations)
     data/
       game_const.json   number changes (see Tuning)
@@ -107,6 +108,7 @@ One rule: **any gameplay tuning turns off Steam leaderboards, ghost saving and a
 | Sound, texture and model replacements (`replace/`) | **Still on** |
 | Anything in `data/game_const.json` | **Off** |
 | Anything in `data/nodes.json` | **Off** |
+| Anything in `weapons/*.json` | **Off** (and custom weapons only work on custom maps) |
 
 "Anything" means anything. One key counts, even one the game ignores.
 
@@ -130,6 +132,7 @@ Your mod can't change the campaign either. The campaign levels, their sectors an
 | `replace/` (yours or a mod's) | Restarting the game (use the **RESTART** button in MODS) |
 | `mod.json`, sectors, a new mod | **REFRESH** in MODS or CUSTOM MAPS |
 | `data/game_const.json`, `data/nodes.json` | Restarting the game (use the **RESTART** button in MODS) |
+| `weapons/*.json` | Restarting the game (use the **RESTART** button in MODS) |
 
 ## Installing someone else's mod
 

@@ -549,6 +549,8 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 | `pickup_floppy_disk` | point | Collectible easter-egg floppy disk (optional `floppy_id`). Saved on pickup, hidden on revisit, readable in the Lounge Terminal under External Media; does not count toward 100% runs. |
 | `pickup_scrap` | point | Scrap collectible picked up by the player. |
 | `pickup_shotgun` | point | Shotgun weapon pickup that gives the player a shotgun and initial shells upon collection. |
+| `pickup_custom_weapon` | point | Custom mod weapon pickup (`weapon_id`, `ammo_amount`, `save_flag`). Grants and equips a weapon from an enabled mod's `weapons/*.json`. |
+| `pickup_custom_ammo` | point | Ammo pickup for a custom mod weapon (`weapon_id`, `ammo_amount`, `save_flag`). Empty `weapon_id` refills the currently equipped custom weapon. |
 
 ### portal
 

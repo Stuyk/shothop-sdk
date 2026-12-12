@@ -1143,6 +1143,22 @@ Properties:
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 ]
 
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_custom_weapon : "Custom mod weapon pickup. Grants and equips the specified custom weapon_id from an enabled mod's weapons/*.json." 
+[
+	weapon_id(string) : "Normalized ID of the custom weapon defined in a mod's weapons/*.json." : ""
+	ammo_amount(integer) : "Ammo granted on pickup (-1 grants a full clip)." : -1
+	save_flag(string) : "Optional save-state boolean name. If true in the active save, the pickup does not spawn." : ""
+	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_custom_ammo : "Ammo pickup for a custom mod weapon." 
+[
+	weapon_id(string) : "Custom weapon ID to refill (empty = currently equipped custom weapon)." : ""
+	ammo_amount(integer) : "Amount of ammo to grant." : 4
+	save_flag(string) : "Optional save-state boolean name. If true in the active save, the pickup does not spawn." : ""
+	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
+]
+
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = destructable_vent : "Breakable vent prefab that can be destroyed" 
 [
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""

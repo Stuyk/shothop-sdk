@@ -52,6 +52,7 @@ Each command takes a few seconds, since it's the whole game starting up.
 | `mod models [filter]` | Lists built-in 3D models and their short names, marks ones being replaced |
 | `mod export-model <name> [out.glb]` | Saves a built-in model as a `.glb` (skeleton and animations included) to start from in Blender |
 | `mod export-locale [out.json]` | Exports every translatable UI string and email into a JSON template for translation mods |
+| `mod weapons [filter]` | Lists loaded custom weapons, their slot numbers, fire modes, and map scope |
 | `mod entities [filter]` | Lists entity names your maps can use |
 
 `[filter]` is optional. It keeps lines containing that text, upper or lower case.
@@ -112,6 +113,7 @@ What it checks:
 11. Tuning keys and values are real and the right type, and `data/nodes.json` doesn't target protected engine classes or path/script properties.
 12. Every file in the mod has an allowed data-only extension, and `.map` files pass the `HTTP 418` safety scan.
 13. Every `locale/*.json` file is valid JSON with a valid `locale` code, `name`, `font` hint, and `strings` object.
+14. Every `weapons/*.json` file is valid JSON with valid `id`, `.glb`/`.gltf` model, audio, crosshair, effects, VFX, `procedural_animations`, `camera_effects`, and action pipeline ops.
 
 Leave out the id to check every mod at once. It exits with code 1 when it finds errors, so you can use it in scripts.
 

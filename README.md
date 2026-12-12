@@ -10,7 +10,8 @@ A Shothop mod is a folder. Maps, sounds, music, textures, models and a bit of JS
 2. **I want a full mod.** Same setup, then do [Your first mod in 10 minutes](docs/quick_start.md), or copy one from [`examples/`](examples).
 3. **I want to tweak numbers.** Read [Tuning](docs/tuning.md). You don't even need TrenchBroom.
 4. **I want to reskin or replace a robot, weapon or prop.** Read [Models and skins](docs/models.md). No TrenchBroom either.
-5. **I want to translate the game into another language.** Read [Translations](docs/translations.md) and grab [`locale/en_template.json`](locale/en_template.json). No TrenchBroom needed.
+5. **I want to add brand-new custom guns or melee weapons.** Read [Custom weapons](docs/weapons.md). No TrenchBroom needed unless you want to place weapon pickups in a map.
+6. **I want to translate the game into another language.** Read [Translations](docs/translations.md) and grab [`locale/en_template.json`](locale/en_template.json). No TrenchBroom needed.
 
 ## What's in here
 
@@ -61,6 +62,7 @@ shothop --headless -- mod publish neon_pack --note "First release"
 | [Maps](docs/maps.md) | You're building levels: metadata, screenshots, linking levels together |
 | [Sounds, music, textures and models](docs/assets.md) | You're adding your own files, or replacing the game's |
 | [Models and skins](docs/models.md) | You want to repaint or replace a 3D model |
+| [Custom weapons](docs/weapons.md) | You want to add custom guns or melee weapons (JSON + `.glb` + audio) |
 | [Translations](docs/translations.md) | You want to translate Shothop into another language (JSON) |
 | [Tuning](docs/tuning.md) | You want to change health, damage and other numbers |
 | [Troubleshooting](docs/troubleshooting.md) | Something doesn't show up or doesn't work |
