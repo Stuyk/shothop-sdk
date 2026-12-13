@@ -40,7 +40,7 @@ mods/
       "UI_BACK": "WRÓĆ"
     },
     "ui_descriptions": {
-      "TEXT_PLACE_CUSTOM_MAP_FILES_9F9D": "Umieść pliki .map w folderze user maps."
+      "TEXT_SELECT_A_MOD_FROM_0F45": "Wybierz mod z listy, aby zobaczyć szczegóły."
     },
     "emails": {
       "EMAIL_RADIO_REQUEST_EMAIL_SUBJECT": "Wniosek o wymianę radia",
@@ -60,12 +60,12 @@ mods/
 | `name` | yes | Display name shown in **OPTIONS → LANGUAGE** (e.g. `Polski`, `Português (BR)`, `日本語`) |
 | `font` | no | `auto` (default), `default`, or `universal`. See **Fonts** below |
 | `author` | no | Your name or handle |
-| `strings` | yes | Object mapping English keys to translated text. Can be flat or grouped into sub-objects like `ui_and_menus` and `emails` |
+| `strings` | yes | Object mapping English keys to translated text. Can be flat or grouped into sub-objects like `ui_short` and `emails` |
 
 Tips:
 
 - Any key starting with `_` (like `_instructions` or `_note`) is ignored, so you can leave translator notes.
-- Any missing or empty key automatically falls back to English. You don't have to finish all 1,300+ strings before testing.
+- Any missing or empty key automatically falls back to English. You don't have to finish all 1,400+ strings before testing.
 - Use `\n` for line breaks in multi-line emails.
 - If two enabled mods translate the same `locale` code, the one with higher `priority` in `mod.json` wins per key. Files in `user://locale/` always win over mods (handy while you're working on a translation).
 

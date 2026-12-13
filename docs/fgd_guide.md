@@ -43,7 +43,7 @@ In the Godot editor:
 3. This writes three files into the folder from step 1.3:
    - `icon.png` — the game's TrenchBroom icon
    - `GameConfig.cfg` — tells TrenchBroom the game exists, its supported map formats, texture root, etc.
-   - `Shothop.fgd` — the actual entity definitions (all 149 classes below), generated from every
+   - `Shothop.fgd` — the actual entity definitions (every class below), generated from every
 	 `.tres` file under `trenchbroom/fgd/`
 4. Re-run this any time you add/edit an entity `.tres` file — TrenchBroom does not see your Godot
    resources directly, only this exported `.fgd`/`.cfg` snapshot.
@@ -287,11 +287,12 @@ Enemies are never placed directly; there are no placeable enemy entities. Every 
 trigger:
 
 - `enemy_spawn`: spawns one `enemy_type` each time it's invoked.
-- `enemy_spawner`: spawns `enemy_type` on a timer with concurrent and lifetime caps. Usually placed
-  with `enabled` 0 and woken by a trigger. Has `uid_to_invoke_on_spawn` / `uid_to_invoke_on_death`.
-- `enemy_arena_spawner`: random or scripted waves; fires `uid_to_invoke` when cleared.
+- `enemy_spawner`: spawns `enemy_type` on a timer with concurrent and lifetime caps. Always starts
+  off: the first invoke of its `uid` starts it, later ones do nothing. Has `uid_to_invoke_on_spawn` /
+  `uid_to_invoke_on_death`.
+- `enemy_arena_spawner`: random or scripted waves. Also starts off until its `uid` is invoked; fires `uid_to_invoke` when cleared.
 
-Wire them from a skip-textured `area_trigger` (`is_player_only` 1, `trigger_once` 1) whose
+Wire them from a skip-textured `area_trigger` (`is_player_only` 1; walk-in triggers always fire once) whose
 `uid_to_invoke` matches their `uid`. Fixed turrets are traps (`trap_turret`, needs `type`, e.g.
 `MINIGUN`), and the training target is `tutorial_dummy`.
 
@@ -360,7 +361,7 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 | `area_remove_weapons` | brush | Removes both weapons and all ammo when the player enters, then deletes itself. |
 | `area_secret_unlock` | brush | Unlocks a secret on player entry. Secret index is assigned automatically at map load. |
 | `area_toggle_bool` | brush | Sets a named save-state boolean to true on entry (auto-saves). |
-| `area_trigger` | brush | General-purpose trigger volume; `is_button`/`is_player_only`/`keycard`/`ms_timeout`/`trigger_once`/`uid_to_invoke`/`emit_bus`. See 2.3–2.4. |
+| `area_trigger` | brush | General-purpose trigger volume; `is_button`/`is_player_only`/`keycard`/`uid_to_invoke`/`emit_bus`. Walk-in triggers fire exactly once. `trigger_once` and `ms_timeout` only apply to buttons (`is_button` 1). See 2.3–2.4. |
 | `area_weather` | brush | Sets local weather (`weather_type`: 0 none / 1 rain / 2 snow / 3 ash / 4 sandstorm). |
 
 ### audio
@@ -446,7 +447,7 @@ Grouped by category, the same folders TrenchBroom shows. Open the entity's `.tre
 | Classname | Type | Purpose |
 |---|---|---|
 | `info_cinecam` | point | Cinematic camera viewpoint used during round complete when End Map Replay is disabled. Cycles through placed cinecams to showcase scenic areas of the map. |
-| `info_environment` | point | Sets environment/skybox/sun preset (`environment` index 1/5/6/7/8/9) plus sun color/direction/energy, clouds, celestial body, sky rotation and shooting stars. |
+| `info_environment` | point | Sets environment/skybox/sun preset (`environment` 1 Alpha, 2 Bravo, 3 Charlie, 4 Delta, 5 Lounge) plus sun color/direction/energy and sky toggles: `clouds`, `celestial_body`, `sky_rotation`, `shooting_stars`, `falling_stars`, `floating_rocks`, `volcanic_ridge`. |
 | `info_light_cone` | point | Fake volumetric light shaft: an unshaded additive cone with soft edges that fades out near the camera. No real light; pair it with a `light_*`. |
 | `info_map_data` | point | Per-level config: hub flag, disabled weapons, default flashlight, disabled music, kill depth, start VO. One per map. |
 | `info_player_spawn` | point | Player spawn/respawn point. One (or more) required per map. |

@@ -185,8 +185,8 @@ Properties:
 - is_button: If true, the area behaves like a button requiring press/interaction rather than automatic entry.
 - is_player_only: If true, only the player can activate this area (ignores NPCs and physics objects).
 - keycard: Required keycard type identifier to allow activation (leave empty for no gating).
-- ms_timeout: Cooldown in milliseconds between consecutive activations.
-- trigger_once: If true, the area triggers only once and then disables itself.
+- ms_timeout: Buttons only (is_button). Fires the target a second time after this many milliseconds.
+- trigger_once: Buttons only (is_button). Walk-in areas always trigger exactly once.
 - uid_to_invoke: The uid of the entity to invoke." 
 [
 	emit_bus(string) : "Target event bus channel name to notify when this area is triggered." : ""
@@ -201,8 +201,8 @@ Properties:
 		1 : "Yes"
 	]
 	keycard(string) : "Required keycard type identifier to allow activation (leave empty for no gating)." : ""
-	ms_timeout(float) : "Cooldown in milliseconds between consecutive activations." : "0.0"
-	trigger_once(choices) : "If true, the area triggers only once and then disables itself." : 1 = 
+	ms_timeout(float) : "Buttons only (is_button). Fires the target a second time after this many milliseconds." : "0.0"
+	trigger_once(choices) : "Buttons only (is_button). Walk-in areas always trigger exactly once." : 1 = 
 	[
 		0 : "No"
 		1 : "Yes"
@@ -1143,22 +1143,6 @@ Properties:
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_custom_weapon : "Custom mod weapon pickup. Grants and equips the specified custom weapon_id from an enabled mod's weapons/*.json." 
-[
-	weapon_id(string) : "Normalized ID of the custom weapon defined in a mod's weapons/*.json." : ""
-	ammo_amount(integer) : "Ammo granted on pickup (-1 grants a full clip)." : -1
-	save_flag(string) : "Optional save-state boolean name. If true in the active save, the pickup does not spawn." : ""
-	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
-]
-
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_custom_ammo : "Ammo pickup for a custom mod weapon." 
-[
-	weapon_id(string) : "Custom weapon ID to refill (empty = currently equipped custom weapon)." : ""
-	ammo_amount(integer) : "Amount of ammo to grant." : 4
-	save_flag(string) : "Optional save-state boolean name. If true in the active save, the pickup does not spawn." : ""
-	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
-]
-
 @PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = destructable_vent : "Breakable vent prefab that can be destroyed" 
 [
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
@@ -1524,7 +1508,7 @@ Properties:
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = enemy_spawner : "Periodically spawns a specific enemy type (based on EnemyGeneric.ENEMY_TYPES enum) at a configured frequency, with a concurrent limit.
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = enemy_spawner : "Periodically spawns a specific enemy type (based on EnemyGeneric.ENEMY_TYPES enum) at a configured frequency, with a concurrent limit. Always starts off: the first invoke of its uid starts it, later ones do nothing.
 
 ENEMY_MELEE - 1
 ENEMY_DYNAMITE - 2
@@ -1546,7 +1530,6 @@ ENEMY_ROCKETBOT - 17
 ENEMY_HAMMER - 18
 
 Properties:
-- enabled: Whether the spawner starts enabled.
 - enemy_type: Numeric ID indicating which enemy to spawn.
 - max_lifetime_units: Maximum total enemies this node can spawn in its lifetime (0 = infinite).
 - uid: Unique id for this entity. Other entities reference it by this value.
@@ -1555,11 +1538,6 @@ Properties:
 - spawn_frequency: Spawn frequency in seconds.
 - spawn_maximum: Maximum concurrent alive enemies spawned by this node." 
 [
-	enabled(choices) : "Whether the spawner starts enabled." : 1 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
 	enemy_type(integer) : "Numeric ID indicating which enemy to spawn." : 1
 	max_lifetime_units(integer) : "Maximum total enemies this node can spawn in its lifetime (0 = infinite)." : 0
 	spawn_frequency(float) : "Spawn frequency in seconds." : "5.0"
@@ -1690,16 +1668,16 @@ Properties:
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 ]
 
-@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = enemy_arena_spawner : "Arena wave spawner manager. Spawns random or static waves of enemies and triggers targets when cleared.
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = enemy_arena_spawner : "Arena wave spawner manager. Spawns random or static waves of enemies and triggers targets when cleared. Always starts off: the first invoke of its uid starts it, later ones do nothing.
 
 Properties:
-- enabled: Whether the arena spawner starts active immediately.
 - rng_enemy_pool: Comma-separated list of enemy type enum integers. If blank, any type can spawn.
 - rng_enemies_per_wave: Number of enemies to spawn per wave.
 - rng_wave_count: Total number of waves (ignored if static spawn type is used).
 - spawn_points: Target name of info_markers to randomly use for spawning. If empty, spawns at parent node.
 - spawn_type: Spawn mode: 'random' or 'static'.
 - static_spawn: Static wave definitions, wave-separated by semicolon, enemy-separated by comma, e.g., '1,1,1;4,4'.
+- uid: Unique id for this entity. Other entities reference it by this value.
 - uid_to_invoke: The uid of the entity to invoke.
 
 ENEMY_MELEE - 1
@@ -1721,17 +1699,13 @@ ENEMY_KNIFE - 16
 ENEMY_ROCKETBOT - 17
 ENEMY_HAMMER - 18" 
 [
-	enabled(choices) : "Whether the arena spawner starts active immediately." : 1 = 
-	[
-		0 : "No"
-		1 : "Yes"
-	]
 	rng_enemies_per_wave(integer) : "Number of enemies to spawn per wave." : 5
 	rng_enemy_pool(string) : "Comma-separated list of enemy type enum integers. If blank, any type can spawn." : ""
 	rng_wave_count(integer) : "Total number of waves (ignored if static spawn type is used)." : 3
 	spawn_points(string) : "Target name of info_markers to randomly use for spawning. If empty, spawns at parent node." : ""
 	spawn_type(string) : "Spawn mode: 'random' or 'static'." : "random"
 	static_spawn(string) : "Static wave definitions, wave-separated by semicolon, enemy-separated by comma, e.g., '1,1,1;4,4'." : ""
+	uid(string) : "Unique id for this entity. Other entities reference it by this value." : ""
 	uid_to_invoke(string) : "The uid of the entity to invoke." : ""
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
 ]
@@ -2477,4 +2451,28 @@ Properties:
 @SolidClass color(204 204 204) = scrap_reward_vending_machine : "Reward vending machine brush. Only activates when the player has 3/3 unique scrap on all 15 campaign levels (45/45 total). Spits out a unique reward floppy disk that unlocks the weapon skins toggle in the Lounge Terminal." 
 [
 	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_custom_weapon : "Custom mod weapon pickup. Grants and equips the specified custom weapon_id from an enabled mod's weapons/*.json.
+
+- weapon_id: Normalized ID of the custom weapon (e.g. plasma_rifle).
+- ammo_amount: Ammo granted on pickup (-1 = full clip).
+- save_flag: Optional save-state boolean name. If true in the active save, the pickup does not spawn." 
+[
+	ammo_amount(integer) : "Ammo granted on pickup (-1 grants a full clip)." : -1
+	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
+	save_flag(string) : "Optional save-state boolean name. If true in the active save, the pickup does not spawn." : ""
+	weapon_id(string) : "Normalized ID of the custom weapon defined in a mod's weapons/*.json." : ""
+]
+
+@PointClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = pickup_custom_ammo : "Ammo pickup for a custom mod weapon.
+
+- weapon_id: Normalized custom weapon ID (leave empty to refill whichever custom weapon is currently equipped).
+- ammo_amount: Number of rounds/cells to refill.
+- save_flag: Optional save-state boolean name." 
+[
+	ammo_amount(integer) : "Amount of ammo to grant." : 4
+	attach_to_uid(string) : "Optional uid of another entity to attach to at map load; this entity then follows it (keeps its world position)." : ""
+	save_flag(string) : "Optional save-state boolean name. If true in the active save, the pickup does not spawn." : ""
+	weapon_id(string) : "Custom weapon ID to refill (empty = currently equipped custom weapon)." : ""
 ]

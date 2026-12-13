@@ -42,19 +42,15 @@ shothop --headless -- mod keys HAMMER
 | `PLAYER_DAMAGE_MELEE_BAYONET` | `4.0` |  |
 | `PLAYER_DAMAGE_BULLET_REVOLVER` | `5.0` |  |
 | `PLAYER_DAMAGE_BULLET_SHOTGUN` | `3.0` |  |
-| `PLAYER_DAMAGE_BARRELING` | `10.0` |  |
 | `PLAYER_DAMAGE_HOLY_CHAINSAW` | `12.0` |  |
 | `PLAYER_DAMAGE_LIGHTNING_SHOT` | `25.0` |  |
 | `PLAYER_DAMAGE_LIGHTNING_ARC` | `7.0` |  |
-| `PLAYER_BULLET_REVOLVER_SPEED` | `128.0` |  |
-| `PLAYER_BULLET_SHOTGUN_SPEED` | `128.0` |  |
 | `CONTROLLED_MELEE_DAMAGE` | `15.0` |  |
 | `CONTROLLED_MELEE_HEALTH` | `12.0` |  |
 | `CONTROLLED_ARCANE_DAMAGE` | `8.0` |  |
 | `CONTROLLED_ARCANE_HEALTH` | `10.0` |  |
 | `CONTROLLED_DYNAMITE_DAMAGE` | `30.0` |  |
 | `CONTROLLED_DYNAMITE_HEALTH` | `8.0` |  |
-| `CONTROLLED_SHIELD_DAMAGE` | `10.0` |  |
 | `CONTROLLED_SHIELD_HEALTH` | `50.0` |  |
 | `CONTROLLED_SHIELD_SLAM_DAMAGE` | `15.0` | Close-range slam shockwave (full damage at the center) |
 | `CONTROLLED_SHOOTER_DAMAGE` | `2.0` |  |
@@ -86,6 +82,8 @@ shothop --headless -- mod keys HAMMER
 | `ENEMY_CATCH_UP_FAR_BONUS` | `0.2` | Fraction of base chase speed added at full far-away distance |
 | `ENEMY_CATCH_UP_MAX_MULTIPLIER` | `1.6` | Chase speed never exceeds base * this |
 | `ENEMY_CATCH_UP_SMOOTHING` | `4.0` | How fast the bonus follows changes in player speed (per second) |
+| `ENEMY_CATCH_UP_SPAWN_DELAY` | `3.0` | Seconds of chasing after spawn before any catch-up bonus applies |
+| `ENEMY_CATCH_UP_SPAWN_RAMP` | `2.0` | Seconds the bonus then takes to reach full strength |
 | `CONTROLLED_SPIDER_MINE_DAMAGE` | `6.0` |  |
 | `CONTROLLED_SPIDER_MINE_HEALTH` | `2.0` |  |
 | `CONTROLLED_GAS_SPIDER_HEALTH` | `20.0` |  |

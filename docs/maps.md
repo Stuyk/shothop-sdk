@@ -90,16 +90,14 @@ Map in its own subfolder? You can name the JSON `map.json` instead of `<map>.jso
 1. Draw a brush where the fight should start, textured `skip` (invisible). Turn it into an `area_trigger`:
    - `uid_to_invoke`: a name for this fight, like `room1_wave`
    - `is_player_only`: `1`
-   - `trigger_once`: `1`
 2. Place an `enemy_spawner` where each enemy should appear:
    - `uid`: the same name, `room1_wave`
-   - `enabled`: `0` (the trigger turns it on)
    - `enemy_type`: which enemy, from the table below
    - `max_lifetime_units`: how many it spawns in total (`0` = forever)
    - `spawn_maximum`: how many can be alive at once
    - `spawn_frequency`: seconds between spawns
 
-Every spawner with that `uid` wakes up together. Want a second fight later on? New trigger, new name.
+Spawners always start off and walk-in triggers fire exactly once, so there's nothing to switch on or off. Every spawner with that `uid` wakes up together. Want a second fight later on? New trigger, new name.
 
 | `enemy_type` | Enemy |
 |---|---|

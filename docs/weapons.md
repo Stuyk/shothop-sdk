@@ -220,6 +220,14 @@ Drop any combination of strings into `"effects": [...]`:
 | `"ramp_fire_rate"` | Holding the trigger accelerates fire rate up to 2.2x faster (classic chaingun ramp-up) |
 | `"shock_stun"` | Hits shock-flash and briefly slow/stagger enemies with electric sparks (and deal bonus damage in water) |
 
+### Weak spots (`traits`)
+
+Hitting an enemy's lethal point multiplies damage by `headshot_multiplier`. To turn that bonus off for a weapon, add:
+
+```json
+"traits": { "lethal_point_eligible": false }
+```
+
 ## VFX (`vfx`)
 
 | Field | Values |
@@ -239,6 +247,7 @@ Drop any combination of strings into `"effects": [...]`:
 - `mode`: `"semi"`, `"auto"`, or `"burst"` (`burst_count`, `burst_interval_ms`)
 - `projectile_type`: `"bullet"`, `"rocket"`, `"beam"`, or `"melee"`
 - Common stats: `fire_rate_ms`, `damage`, `headshot_multiplier`, `knockback_force`, `tracer_color`, `camera_shake` (`[intensity, duration]`), `recoil_kick` (`[z, pitch_deg, speed]`), `hitstop_ms`, `barrel_heat_per_shot`, `recoil_impulse`, `air_hop_impulse`
+- Spin-up stats: `spin_up_ms` (`0`–`2500`, default `0`; hold fire this long before the gun starts shooting, like a minigun), `barrel_spin_speed` (`0`–`40`, default `18`; how fast `barrel_spin_mesh` turns)
 - Ballistic & rocket stats: `pellets`, `spread`, `speed`, `max_distance`, `bounces`, `pierce_count`, `gravity`, `homing_strength` (`0`–`12`), `tracer_length`, `tracer_width`, `explosion_radius`, `explosion_damage`, `rocket_jump_impulse`, `self_damage_scale`
 - Beam stats: `beam_width`, `beam_duration`, `beam_electric_arcs` (`true`/`false`), `pierce_count`
 - Melee stats: `melee_range`, `melee_arc_deg`, `melee_cleave` (`true`/`false`), `melee_lunge` (`0.0`–`8.0`, horizontal only), `melee_knockback`, `melee_deflect` (`true` parries nearby enemy projectiles back!), `melee_swing_style` (`"slash"`, `"overhead"`, `"thrust"`, `"uppercut"`)
